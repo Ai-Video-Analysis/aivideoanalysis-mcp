@@ -1,0 +1,24 @@
+# Smithery configuration for aivideoanalysis-mcp (local stdio server).
+# Current Smithery TypeScript format: runtime + target.
+runtime: typescript
+target: local
+
+# Legacy Smithery format (kept for compatibility with tooling that still reads it).
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - aivaApiKey
+    properties:
+      aivaApiKey:
+        type: string
+        description: AI Video Analysis API key (aiva_live_...). Get one at https://aivideoanalysis.com/?ref=smithery
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['dist/index.js'],
+      env: { AIVA_API_KEY: config.aivaApiKey }
+    })
+  exampleConfig:
+    aivaApiKey: aiva_live_...

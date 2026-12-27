@@ -1,0 +1,49 @@
+{
+  "name": "aivideoanalysis-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for the AI Video Analysis pose estimation API: COCO-17 keypoints from images and short videos.",
+  "type": "module",
+  "license": "MIT",
+  "author": "AI Video Analysis <contact@aivideoanalysis.com>",
+  "homepage": "https://aivideoanalysis.com/?ref=mcp",
+  "mcpName": "com.aivideoanalysis/aivideoanalysis-mcp",
+  "bin": {
+    "aivideoanalysis-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "server.json",
+    "smithery.yaml"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "pose-estimation",
+    "computer-vision",
+    "keypoints",
+    "coco-17",
+    "video-analysis",
+    "ai-video-analysis"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/index.js",
+    "smoke": "npm run build && node scripts/smoke.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "typescript": "^5.9.3"
+  }
+}
